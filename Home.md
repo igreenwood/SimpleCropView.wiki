@@ -22,8 +22,9 @@ You can customize following attributes:
 
 
 ## Download
+build.gradle
 
-```build.gradle
+```
 repositories {
     jcenter()
 }
@@ -38,8 +39,9 @@ dependencies {
 Here is a simple example.
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/scv_usage_demo.gif)
+activity_main.xml
 
-```activity_main.xml
+```
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
                 xmlns:tools="http://schemas.android.com/tools"
                 android:layout_width="match_parent"
@@ -72,8 +74,9 @@ Here is a simple example.
 </RelativeLayout>
 ```
 
+MainActivity.java
 
-```MainActivity.java
+```
 public class MainActivity extends Activity {
 
     @Override
