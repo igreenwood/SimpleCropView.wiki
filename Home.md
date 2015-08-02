@@ -39,6 +39,7 @@ dependencies {
 Here is a simple example.
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/scv_usage_demo.gif)
+
 activity_main.xml
 
 ```
