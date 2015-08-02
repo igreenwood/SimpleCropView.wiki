@@ -93,7 +93,8 @@ public class MainActivity extends Activity {
 }
 ```
 
-![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/simplecropview_minimal_sample.gif)
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/scv_usage_demo.gif)
+
 ## Features
 ###AspectRatioSupport
 The SimpleCropView supports fixed-aspect-ratio for cropping frame. Preset Ratio(FIT_IMAGE, 1_1, 4_3, 16_9...) and CustomRatio are available. 
