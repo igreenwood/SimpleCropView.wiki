@@ -37,6 +37,7 @@ dependencies {
 ## Usage
 Here is a simple example.
 
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/scv_usage_demo.gif)
 
 ```activity_main.xml
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -93,7 +94,6 @@ public class MainActivity extends Activity {
 }
 ```
 
-![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/scv_usage_demo.gif)
 
 ## Features
 ###AspectRatioSupport
