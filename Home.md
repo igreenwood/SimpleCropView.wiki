@@ -37,7 +37,7 @@ dependencies {
 
 
 
-## Usage
+## How To Use
 Here is a simple example.
 
 
@@ -282,7 +282,7 @@ XML code sample here.
 
 
 ## Licence
-[MIT](https://github.com/IsseiAoki/SimpleCropView/blob/master/LICENSE)
+All source code is license under [MIT License](https://github.com/IsseiAoki/SimpleCropView/blob/master/LICENSE)
 
 ## Author
 [IsseiAoki](https://github.com/IsseiAoki)
