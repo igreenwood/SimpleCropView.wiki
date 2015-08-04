@@ -4,7 +4,7 @@ The SimpleCropView is an image cropping library for Android. <br>It simplify you
 ###Simple Implementation
 Implementation is very simple, it ends in three steps.
 
-1. Set the image.(via XML or programatically)
+1. Set the image (both via XML and programmatically).
 1. Adjust image cropping frame.
 1. Get cropped image. 
 
