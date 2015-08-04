@@ -24,7 +24,7 @@ The SimpleCropView provides some attributes for customization:
 
 
 ## Download
-*build.gradle*
+**build.gradle**
 
 ```
 repositories {
@@ -41,7 +41,7 @@ dependencies {
 Here is a simple example.
 
 
-*activity_main.xml*
+**activity_main.xml**
 
 ```
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -81,7 +81,7 @@ Here is a simple example.
 
 
 
-*MainActivity.java*
+**MainActivity.java**
 
 ```
 public class MainActivity extends Activity {
