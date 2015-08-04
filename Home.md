@@ -1,16 +1,14 @@
 #SimpleCropView
 The SimpleCropView is an image cropping library for Android. <br>It simplify your code for cropping image and provides easy customizable UI.
 
-
-
-**NOTE:** The image will be maximized while maintaining the aspect ratio in the view area. **The image size is calculated based on the size of the view. It is not possible to match the size of the view on the size of the image.** It is not possible to use the wrap_content to layout_params of simple crop view.It will be ignored
-
 ###Simple Implementation
 Implementation is very simple, it ends in three steps.
 
 1. Set the image.(via XML or programatically)
 1. Adjust image cropping frame.
 1. Get cropped image. 
+
+**NOTE:** The image will be maximized while maintaining the aspect ratio in the view area. **The image size is calculated based on the size of the view. It is not possible to match the size of the view on the size of the image.** WRAP_CONTENT parameter will be ignored.
 
 ###Easy Customizable UI
 Whether appearance of the View can fit your application, it is a very important issue.
