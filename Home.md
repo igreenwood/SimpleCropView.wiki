@@ -282,7 +282,7 @@ XML code sample here.
 
 
 ## Licence
-All source code is license under [MIT License](https://github.com/IsseiAoki/SimpleCropView/blob/master/LICENSE)
+All source code is licensed under the [MIT License](https://github.com/IsseiAoki/SimpleCropView/blob/master/LICENSE).
 
 ## Author
 [IsseiAoki](https://github.com/IsseiAoki)
