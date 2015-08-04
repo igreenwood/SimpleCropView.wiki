@@ -19,8 +19,8 @@ The SimpleCropView provides some attributes for customization:
 * frame guideline stroke weight(dp)
 * frame handle size(dp)
 * frame handle touch padding(dp)
-* guidle line show mode *(show_always/not_show/show_on_touch)* 
-* handle show mode *(show_always/not_show/show_on_touch)* 
+* guidle line show mode ( *show_always/not_show/show_on_touch* )
+* handle show mode ( *show_always/not_show/show_on_touch* )
 
 
 ## Download
