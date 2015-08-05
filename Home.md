@@ -174,10 +174,6 @@ i.e.:
 ###Auto Save/Restore View State
 The SimpleCropView save/restore its own view state by itself. So you have to do nothing about saving the view state.
 
-###Auto-Fit-ImageView
-The SimpleCropView can be used as Auto-Fit-ImageView by using `setCropEnabled(false);`.
-
-
 ##XML Attributes
 XML code sample here.
 
