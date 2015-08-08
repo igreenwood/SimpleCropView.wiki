@@ -41,6 +41,7 @@ dependencies {
 
 ## How To Use
 
+**Demo**
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_how_to.gif)
 
 Here is a simple example.
