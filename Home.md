@@ -69,6 +69,8 @@ dependencies {
 ###AspectRatioSupport
 The SimpleCropView supports fixed-aspect-ratio for cropping frame. Preset Ratio(FIT_IMAGE, 1_1, 4_3, 16_9...) and CustomRatio are available. 
 
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_aspect_ratio.gif)
+
 
 ```Java
 cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
@@ -94,6 +96,7 @@ RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_
 ###MinimumFrameSize
 Too small crop frame reduces the user experience. A simple solution is to set the minimum size of the frame.
 
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_minimum_size.gif)
 
 ```Java
 setMinFrameSizeInDp(int minDp);
