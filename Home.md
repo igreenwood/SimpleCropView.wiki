@@ -128,9 +128,6 @@ i.e.:
 
 `setHandleShowMode(CropImageView.ShowMode mode)`, `setGuideShowMode(CropImageView.ShowMode mode)`
 
-###Auto Save/Restore View State
-The SimpleCropView save/restore its own view state by itself. So you have to do nothing about saving the view state.
-
 ##XML Attributes
 XML code sample here.
 
