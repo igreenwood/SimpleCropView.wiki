@@ -1,9 +1,9 @@
 #SimpleCropView
 The SimpleCropView is an image cropping library for Android. <br>It simplify your code for cropping image and provides easy customizable UI.
 
-![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/cover/cover_image_1.png)
-![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/cover/cover_image_2.png)
-![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/cover/cover_image_3.png)
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/cover_image_1.png)
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/cover_image_2.png)
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/cover_image_3.png)
 
 ###Simple Implementation
 Implementation is very simple, it ends in three steps.
@@ -110,7 +110,7 @@ public class MainActivity extends Activity {
 
 result
 
-![result](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_how_to.gif)
+![result](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_how_to.gif)
 
 ## Features
 ###AspectRatioSupport
