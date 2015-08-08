@@ -42,44 +42,15 @@ dependencies {
 ## How To Use
 
 **Demo**
+
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_how_to.gif)
 
-Here is a simple example.
-
+**Code**
 
 **activity_main.xml**
 
 ```
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-                xmlns:tools="http://schemas.android.com/tools"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                tools:context=".MainActivity">
 
-    <com.isseiaoki.simplecropview.CropImageView
-        xmlns:custom="http://schemas.android.com/apk/res-auto"
-        android:id="@+id/cropImageView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="32dp"
-        custom:cropMode="ratio_1_1"
-        custom:frameColor="@android:color/white"
-        custom:backgroundColor="@color/background_material_dark"
-        custom:overlayColor="#66000000"
-        custom:imgSrc="@mipmap/ic_launcher"
-        />
-        
-    <Button
-        android:id="@+id/crop_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="CROP"
-        android:layout_centerHorizontal="true"
-        android:layout_alignParentBottom="true"
-        android:layout_margin="32dp"
-        />
-
-</RelativeLayout>
 ```
 
 
@@ -90,24 +61,7 @@ Here is a simple example.
 **MainActivity.java**
 
 ```
-public class MainActivity extends Activity {
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-
-        final CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
-        final Button cropButton = (Button)findViewById(R.id.crop_button);
-        cropButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                cropImageView.setImageBitmap(cropImageView.getCroppedBitmap());
-            }
-        });
-    }
-
-}
 ```
 
 
