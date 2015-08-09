@@ -52,7 +52,90 @@ dependencies {
 **activity_main.xml**
 
 ```
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@color/base"
+              android:orientation="vertical">
 
+    <android.support.v7.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_alignParentTop="true"
+        >
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/textTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:text="SimpleCropView"
+                android:textColor="@color/text"
+                android:textSize="@dimen/text_size_m"
+                />
+
+            <Button
+                android:id="@+id/crop_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:layout_margin="8dp"
+                android:text="CROP"
+                android:background="@color/text"
+                android:textSize="@dimen/text_size_s"
+                android:textColor="@color/base"
+                />
+
+        </RelativeLayout>
+    </android.support.v7.widget.Toolbar>
+
+    <com.isseiaoki.simplecropview.CropImageView
+        android:id="@+id/cropImageView"
+        xmlns:custom="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:padding="16dp"
+        custom:handleColor="@color/handle"
+        custom:guideColor="@color/guide"
+        custom:overlayColor="@color/overlay"
+        custom:frameColor="@color/handle"
+        custom:cropMode="ratio_16_9"
+        custom:frameStrokeWeight="2dp"
+        custom:guideStrokeWeight="1dp"
+        custom:handleSize="16dp"
+        custom:touchPadding="8dp"
+        custom:imgSrc="@mipmap/sample5"
+        />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:gravity="left|center_vertical"
+        android:text="Cropped Image"
+        android:textColor="@color/text"
+        android:textSize="@dimen/text_size_m"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        />
+
+    <ImageView
+        android:id="@+id/croppedImageView"
+        android:layout_margin="16dp"
+        android:layout_gravity="left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="0dp"
+        />
+
+</LinearLayout>
 ```
 
 
@@ -60,7 +143,24 @@ dependencies {
 **MainActivity.java**
 
 ```
+public class MainActivity extends Activity {
 
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        final CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+        final ImageView croppedImageView = (ImageView)findViewById(R.id.croppedImageView);
+        final Button cropButton = (Button)findViewById(R.id.crop_button);
+        cropButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                croppedImageView.setImageBitmap(cropImageView.getCroppedBitmap());
+            }
+        });
+    }
+}
 ```
 
 
