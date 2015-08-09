@@ -198,7 +198,7 @@ It avoid that the image cropping frame size become smaller than the minimum size
 **setter:**
 
 ```Java
-setMinFrameSizeInDp(int minDp);
+setMinFrameSizeInDp(100);
 ```
 
 
