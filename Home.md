@@ -10,6 +10,8 @@ Implementation is very simple, it ends in three steps.
 1. Adjust image cropping frame.
 1. Get cropped image. 
 
+>**NOTE:** <br>The image is scaled to fit the size of the view by maintaining the aspect ratio. Any remaining area of the view's bounds is transparent. **It is not possible to match the size of the view on the size of the image.<br> WRAP_CONTENT parameter will be ignored.**
+
 ###Easy Customizable UI
 Whether appearance of the View can fit your application, it is a very important issue.
 
@@ -52,9 +54,6 @@ dependencies {
 ```
 
 ```
-
-
->**NOTE:** <br>The image will be maximized while maintaining the aspect ratio in the view area. The image size is calculated based on the size of the view. **It is not possible to match the size of the view on the size of the image.<br> WRAP_CONTENT parameter will be ignored.**
 
 
 
