@@ -191,7 +191,7 @@ cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
 
 ###MinimumFrameSize
 The SimpleCropView supports the minimum size of the image cropping frame in dp.<br>
-The SimpleCropView avoid that the image cropping frame size become smaller than the minimum size.
+It avoid that the image cropping frame size become smaller than the minimum size.
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_minimum_size.gif)
 
