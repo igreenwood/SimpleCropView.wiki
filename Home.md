@@ -177,24 +177,25 @@ The option to adjust aspect ratio for cropping image.
 RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_FREE
 ```
 
-`RATIO_FREE`: *This mode does not fix frame aspect ratio.*
-`RATIO_X_Y`: *fixed aspect ratio mode. ratioX:ratioY = X:Y.*
-`RATIO_FIT_IMAGE`: *fixed aspect ratio mode. ratioX:ratioY = (image width):(image height).*
+`RATIO_FREE`: *This mode does not fix frame aspect ratio.*<br>
+`RATIO_X_Y`: *Fixed aspect ratio mode. ratioX:ratioY = X:Y.*<br>
+`RATIO_FIT_IMAGE`: *Fixed aspect ratio mode. ratioX:ratioY = (image width):(image height).*
 
 >If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
 
-**setter**
+**setter:**
 
 ```
 cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
 ```
 
 ###MinimumFrameSize
-Too small crop frame reduces the user experience. A simple solution is to set the minimum size of the frame.
+The SimpleCropView supports the minimum size of the image cropping frame in dp.<br>
+The SimpleCropView avoid that the image cropping frame size become smaller than the minimum size.
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_minimum_size.gif)
 
-**setter**
+**setter:**
 
 ```Java
 setMinFrameSizeInDp(int minDp);
@@ -202,7 +203,7 @@ setMinFrameSizeInDp(int minDp);
 
 
 ###CustomFrame
-You can customize crop frame appearance easily. (color,stroke weight,handle size, and some attributes are supported.)
+You can customize the image cropping frame appearance easily. (color,stroke weight,handle size, and some attributes are supported.)
 
 **Customize Color**
 
@@ -214,8 +215,8 @@ You can customize crop frame appearance easily. (color,stroke weight,handle size
 
 **Handle Touch Padding**
 
-If you want some additinal touch area for the crop frame handle, `setTouchPaddingInDp(int dp); ` may help you.
-The crop frame handle's touch area is a circle radius R. (R = handle size + touch padding).
+If you want some additinal touch area for the image cropping frame handle, `setTouchPaddingInDp(int dp); ` may help you.
+The handle's touch area is a circle radius R. (R = handle size + touch padding).
 
 i.e.: 
 
@@ -269,13 +270,13 @@ XML code sample here.
 		<td>custom:cropMode</td>
 		<td>setCropMode(CropImageView.CropMode mode)</td>
 		<td>Set crop mode.<i><br><br>
-・whether to fix the aspect ratio of the crop frame
-<br>・the aspect ratio of the crop frame for fixed-aspect-ratio</i></td>
+・whether to fix the aspect ratio of the image cropping frame
+<br>・the aspect ratio of the image cropping frame for fixed-aspect-ratio</i></td>
 	</tr>
 		<tr>
 		<td>custom:minFrameSize</td>
 		<td>setMinFrameSizeInDp(int minDp)</td>
-		<td>Set crop frame minimum size in density-independent pixels.</td>
+		<td>Set the image cropping frame minimum size in density-independent pixels.</td>
 	</tr>
 	<tr>
 		<td>custom:backgroundColor</td>
@@ -290,7 +291,7 @@ XML code sample here.
 	<tr>
 		<td>custom:frameColor</td>
 		<td>setFrameColor(int frameColor)</td>
-		<td>Set crop frame color.</td>
+		<td>Set the image cropping frame color.</td>
 	</tr>
 	<tr>
 		<td>custom:handleSize</td>
@@ -300,7 +301,7 @@ XML code sample here.
 	<tr>
 		<td>custom:touchPadding</td>
 		<td>setTouchPaddingInDp(int paddingDp)</td>
-		<td>Set crop frame handle touch padding(touch area) in density-independent pixels.<br><br><i>handle touch area : a circle of radius R.<br>(R = handle size + touch padding)</i></td>
+		<td>Set the image cropping frame handle touch padding(touch area) in density-independent pixels.<br><br><i>handle touch area : a circle of radius R.<br>(R = handle size + touch padding)</i></td>
 	</tr>
 
 	<tr>
@@ -326,7 +327,7 @@ XML code sample here.
 	<tr>
 		<td>custom:cropEnabled</td>
 		<td>setCropEnabled(boolean enabled)</td>
-		<td>Set whether to show crop frame.</td>
+		<td>Set whether to show the image cropping frame.</td>
 	</tr>
 	
 </table>
