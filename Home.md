@@ -8,15 +8,17 @@ Implementation is very simple, it ends in three steps.
 
 1. Set the image (both via XML and programmatically).
 1. Adjust image cropping frame.
-1. Get cropped image. 
+1. Call `getCroppedBitmap();`
 
->**NOTE:** <br>The image is scaled to fit the size of the view by maintaining the aspect ratio. Any remaining area of the view's bounds is transparent. **It is not possible to match the size of the view on the size of the image.<br> WRAP_CONTENT parameter will be ignored.**
+>**Note:** <br>The image is scaled to fit the size of the view by maintaining the aspect ratio. Any remaining area of the view's bounds is transparent. **It is not possible to match the size of the view on the size of the image.<br> WRAP_CONTENT parameter will be ignored.**
 
 ###Easy Customizable UI
 Whether appearance of the View can fit your application, it is a very important issue.
 
 The SimpleCropView provides some attributes for customization:
 * frame color
+* handle color
+* guide color
 * background color
 * frame overlay color
 * frame stroke weight(dp)
@@ -35,7 +37,7 @@ repositories {
     jcenter()
 }
 dependencies {
-    compile 'com.isseiaoki:simplecropview:1.0.3'
+    compile 'com.isseiaoki:simplecropview:1.0.6'
 }
 ```
 
@@ -165,37 +167,34 @@ public class MainActivity extends Activity {
 
 
 ## Features
-###AspectRatioSupport
-The SimpleCropView supports fixed-aspect-ratio for cropping frame. Preset Ratio(FIT_IMAGE, 1_1, 4_3, 16_9...) and CustomRatio are available. 
+###CropMode
+The option to adjust aspect ratio for cropping image.
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_aspect_ratio.gif)
 
-
-```Java
-cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
+**values** (`RATIO_1_1` is the default value.)
 ```
-
-`RATIO_1_1` is default value. If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
-
->---
->**What is CropMode?**
->Crop frame aspect ratio mode.
-
->```
 RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_FREE
 ```
 
->`RATIO_FREE`: *This mode does not fix frame aspect ratio.*
->`RATIO_X_Y`: *fixed aspect ratio mode. ratioX:ratioY = X:Y.*
->`RATIO_FIT_IMAGE`: *fixed aspect ratio mode. ratioX:ratioY = (image width):(image height).*
+`RATIO_FREE`: *This mode does not fix frame aspect ratio.*
+`RATIO_X_Y`: *fixed aspect ratio mode. ratioX:ratioY = X:Y.*
+`RATIO_FIT_IMAGE`: *fixed aspect ratio mode. ratioX:ratioY = (image width):(image height).*
 
->---
+>If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
 
+**setter**
+
+```
+cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
+```
 
 ###MinimumFrameSize
 Too small crop frame reduces the user experience. A simple solution is to set the minimum size of the frame.
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_minimum_size.gif)
+
+**setter**
 
 ```Java
 setMinFrameSizeInDp(int minDp);
