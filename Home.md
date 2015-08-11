@@ -179,16 +179,16 @@ cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_aspect_ratio.gif)
 
-values:
-```
+>**Values:**
+>```
 RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_FREE
 ```
 
-`RATIO_FREE`: *This mode does not fix frame aspect ratio.*<br>
+>`RATIO_FREE`: *This mode does not fix frame aspect ratio.*<br>
 `RATIO_X_Y`: *Fixed aspect ratio mode. ratioX:ratioY = X:Y.*<br>
 `RATIO_FIT_IMAGE`: *Fixed aspect ratio mode. ratioX:ratioY = (image width):(image height).*
 
-If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
+>If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
 
 ###MinimumFrameSize
 The SimpleCropView supports the minimum size of the image cropping frame in dp.<br>
