@@ -247,7 +247,7 @@ XML code sample here.
         custom:frameColor="@android:color/white"
         custom:handleColor="@android:color/white"
         custom:guideColor="#BBFFFFFF"
-	custom:frameStrokeWeight="3dp"
+        custom:frameStrokeWeight="3dp"
         custom:guideStrokeWeight="1dp"
         custom:handleSize="32dp"
         custom:touchPadding="0dp"
