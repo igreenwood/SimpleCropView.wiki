@@ -179,7 +179,7 @@ cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_aspect_ratio.gif)
 
-**values:** (Default value is `RATIO_1_1`.)
+values:
 ```
 RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_FREE
 ```
@@ -235,7 +235,7 @@ cropImageView.setTouchPadding(16);
 ```
 
 
-**Guide and Handle Visiblity**
+**Guide and Handle Visibility**
 
 ```
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
