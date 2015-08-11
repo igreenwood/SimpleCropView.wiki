@@ -46,11 +46,11 @@ dependencies {
 
 ## How To Use
 
-**Demo:**
+###Demo
 
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_how_to.gif)
 
-**Code:**
+###Code
 
 **activity_main.xml**
 
@@ -169,7 +169,13 @@ public class MainActivity extends Activity {
 
 ## Features
 ###CropMode
+
 The option to adjust aspect ratio for cropping image.
+
+```
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
+```
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_aspect_ratio.gif)
 
@@ -182,44 +188,40 @@ RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_
 `RATIO_X_Y`: *Fixed aspect ratio mode. ratioX:ratioY = X:Y.*<br>
 `RATIO_FIT_IMAGE`: *Fixed aspect ratio mode. ratioX:ratioY = (image width):(image height).*
 
->If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
-
-**code sample:**
-
-```
-cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
-```
+If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
 
 ###MinimumFrameSize
 The SimpleCropView supports the minimum size of the image cropping frame in dp.<br>
 It avoid that the image cropping frame size become smaller than the minimum size.
 
-![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_minimum_size.gif)
-
-**code sample:**
-
 ```Java
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setMinFrameSizeInDp(100);
 ```
+
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_minimum_size.gif)
 
 ###CustomFrame
 The SimpleCropView provides following attributes for customizing view appearance.
 
 **Color**
 
-**code sample:**
-
 ```
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setBackgroundColor(getResources().getColor(android.R.color.black));
-cropImageView.setFrameColor(0xFFFFFFFF);
 cropImageView.setOverlayColor(0xBBFFFFFF);
-cropImageView.
+cropImageView.setFrameColor(0xFFFFFFFF);
+cropImageView.setHandleColor(getResources().getColor(R.color.handle));
+cropImageView.setGuideColor(getResources().getColor(android.R.color.black));
 ```
- `setBackgroundColor(int color)`,`setFrameColor(int color);`,`setOverlayColor(int color);`
 
 **Stroke Weight & Handle Size**
-
-`setFrameStrokeWeightInDp(int dp);`,`setGuideStrokeWeightInDp(int dp);`,`setHandleSizeInDp(int dp);`
+```
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+cropImageView.setFrameStrokeWeightInDp(3);
+cropImageView.setGuideStrokeWeightInDp(1);
+cropImageView.setHandleSizeInDp(getResources().getDimension(R.dimen.handle_size));
+```
 
 **Handle Touch Padding**
 
@@ -227,10 +229,20 @@ If you want some additinal touch area for the image cropping frame handle, `setT
 The handle's touch area is a circle radius R. (R = handle size + touch padding).
 If the touch padding is 0, the touch area circle is the same as handle circle.
 
+```
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+cropImageView.setTouchPadding(16);
+```
+
 
 **Guide and Handle Visiblity**
 
-`setHandleShowMode(CropImageView.ShowMode mode)`, `setGuideShowMode(CropImageView.ShowMode mode)`
+```
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+cropImageView.setHandleShowMode(CropImageView.ShowMode.SHOW_ALWAYS);
+cropImageView.setGuideShowMode(CropImageView.ShowMode.SHOW_ON_TOUCH);
+```
+
 
 ##XML Attributes
 XML code sample here.
