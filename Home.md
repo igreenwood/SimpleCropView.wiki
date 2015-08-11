@@ -245,7 +245,9 @@ XML code sample here.
         custom:backgroundColor="@color/background_material_dark"
         custom:overlayColor="#66000000"
         custom:frameColor="@android:color/white"
-		custom:frameStrokeWeight="3dp"
+        custom:handleColor="@android:color/white"
+        custom:guideColor="#BBFFFFFF"
+	custom:frameStrokeWeight="3dp"
         custom:guideStrokeWeight="1dp"
         custom:handleSize="32dp"
         custom:touchPadding="0dp"
@@ -292,6 +294,16 @@ XML code sample here.
 		<td>custom:frameColor</td>
 		<td>setFrameColor(int frameColor)</td>
 		<td>Set the image cropping frame color.</td>
+	</tr>
+	<tr>
+		<td>custom:handleColor</td>
+		<td>setHandleColor(int frameColor)</td>
+		<td>Set the handle color.</td>
+	</tr>
+	<tr>
+		<td>custom:guideColor</td>
+		<td>setGuideColor(int frameColor)</td>
+		<td>Set the guide color.</td>
 	</tr>
 	<tr>
 		<td>custom:handleSize</td>
