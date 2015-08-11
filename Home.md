@@ -15,7 +15,8 @@ Implementation is very simple, it ends in three steps.
 ###Easily Customizable UI
 Whether appearance of the View can fit your application, it is a very important issue.
 
-The SimpleCropView provides some attributes for customization:
+The SimpleCropView provides following attributes for customizing view appearance.
+
 * frame color
 * handle color
 * guide color
@@ -183,7 +184,7 @@ RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_
 
 >If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
 
-**setter:**
+**code sample:**
 
 ```
 cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
@@ -195,21 +196,28 @@ It avoid that the image cropping frame size become smaller than the minimum size
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_minimum_size.gif)
 
-**setter:**
+**code sample:**
 
 ```Java
-setMinFrameSizeInDp(100);
+cropImageView.setMinFrameSizeInDp(100);
 ```
 
-
 ###CustomFrame
-You can customize the image cropping frame appearance easily. (color,stroke weight,handle size, and some attributes are supported.)
+The SimpleCropView provides following attributes for customizing view appearance.
 
-**Customize Color**
+**Color**
 
- `setBackgroundColor(int color);`,`setFrameColor(int color);`,`setOverlayColor(int color);`
+**code sample:**
 
-**Customize Stroke Weight & Handle Size**
+```
+cropImageView.setBackgroundColor(getResources().getColor(android.R.color.black));
+cropImageView.setFrameColor(0xFFFFFFFF);
+cropImageView.setOverlayColor(0xBBFFFFFF);
+cropImageView.
+```
+ `setBackgroundColor(int color)`,`setFrameColor(int color);`,`setOverlayColor(int color);`
+
+**Stroke Weight & Handle Size**
 
 `setFrameStrokeWeightInDp(int dp);`,`setGuideStrokeWeightInDp(int dp);`,`setHandleSizeInDp(int dp);`
 
@@ -217,16 +225,10 @@ You can customize the image cropping frame appearance easily. (color,stroke weig
 
 If you want some additinal touch area for the image cropping frame handle, `setTouchPaddingInDp(int dp); ` may help you.
 The handle's touch area is a circle radius R. (R = handle size + touch padding).
-
-i.e.: 
-
-| Handle Circle Radius | Touch Padding | Touch Area Radius |
-|:---------:|:-----------:|:--------:|
-|24dp|0dp|24dp (Handle Circle = Touch Area Circle) |
-|16dp|8dp|24dp (Touch Area Circle > Handle Circle)|
+If the touch padding is 0, the touch area circle is the same as handle circle.
 
 
-**Guideline and Handle Visiblity**
+**Guide and Handle Visiblity**
 
 `setHandleShowMode(CropImageView.ShowMode mode)`, `setGuideShowMode(CropImageView.ShowMode mode)`
 
@@ -265,7 +267,7 @@ XML code sample here.
 	</tr>
 	<tr>
 		<td>custom:imgSrc</td>
-		<td>setImageResource(int resId)<br>void setImageBitmap(Bitmap bitmap)</td>
+		<td>setImageResource(int resId)<br>setImageBitmap(Bitmap bitmap)</td>
 		<td>Set source image.</td>
 	</tr>
 	<tr>
