@@ -1,5 +1,5 @@
 #SimpleCropView
-The SimpleCropView is an image cropping library for Android. <br>It simplify your code for cropping image and provides easy customizable UI.
+The SimpleCropView is an image cropping library for Android. <br>It simplify your code for cropping image and provides easily customizable UI.
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/da1.png)
 
@@ -8,21 +8,26 @@ Implementation is very simple, it ends in three steps.
 
 1. Set the image (both via XML and programmatically).
 1. Adjust image cropping frame.
-1. Get cropped image. 
+1. Call `getCroppedBitmap();`
 
-###Easy Customizable UI
+>**Note:** <br>The image is scaled to fit the size of the view by maintaining the aspect ratio. Any remaining area of the view's bounds is transparent. **It is not possible to match the size of the view on the size of the image.<br> WRAP_CONTENT parameter will be ignored.**
+
+###Easily Customizable UI
 Whether appearance of the View can fit your application, it is a very important issue.
 
-The SimpleCropView provides some attributes for customization:
+The SimpleCropView provides following attributes for customizing view appearance.
+
 * frame color
+* handle color
+* guide color
 * background color
 * frame overlay color
 * frame stroke weight(dp)
 * frame guideline stroke weight(dp)
 * frame handle size(dp)
 * frame handle touch padding(dp)
-* guidle line show mode ( *show_always/not_show/show_on_touch* )
-* handle show mode ( *show_always/not_show/show_on_touch* )
+* guidle line show mode ( *show_always / not_show / show_on_touch* )
+* handle show mode ( *show_always / not_show / show_on_touch* )
 
 
 ## Download
@@ -33,53 +38,108 @@ repositories {
     jcenter()
 }
 dependencies {
-    compile 'com.isseiaoki:simplecropview:1.0.3'
+    compile 'com.isseiaoki:simplecropview:1.0.6'
 }
 ```
 
 
 
 ## How To Use
-Here is a simple example.
 
+###Demo
+
+![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_how_to.gif)
+
+###Code
 
 **activity_main.xml**
 
 ```
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-                xmlns:tools="http://schemas.android.com/tools"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                tools:context=".MainActivity">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@color/base"
+              android:orientation="vertical">
+
+    <android.support.v7.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_alignParentTop="true"
+        >
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/textTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:text="SimpleCropView"
+                android:textColor="@color/text"
+                android:textSize="@dimen/text_size_m"
+                />
+
+            <Button
+                android:id="@+id/crop_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:layout_margin="8dp"
+                android:text="CROP"
+                android:background="@color/text"
+                android:textSize="@dimen/text_size_s"
+                android:textColor="@color/base"
+                />
+
+        </RelativeLayout>
+    </android.support.v7.widget.Toolbar>
 
     <com.isseiaoki.simplecropview.CropImageView
-        xmlns:custom="http://schemas.android.com/apk/res-auto"
         android:id="@+id/cropImageView"
+        xmlns:custom="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="32dp"
-        custom:cropMode="ratio_1_1"
-        custom:frameColor="@android:color/white"
-        custom:backgroundColor="@color/background_material_dark"
-        custom:overlayColor="#66000000"
-        custom:imgSrc="@mipmap/ic_launcher"
+        android:layout_height="250dp"
+        android:padding="16dp"
+        custom:handleColor="@color/handle"
+        custom:guideColor="@color/guide"
+        custom:overlayColor="@color/overlay"
+        custom:frameColor="@color/handle"
+        custom:cropMode="ratio_16_9"
+        custom:frameStrokeWeight="2dp"
+        custom:guideStrokeWeight="1dp"
+        custom:handleSize="16dp"
+        custom:touchPadding="8dp"
+        custom:imgSrc="@mipmap/sample5"
         />
-        
-    <Button
-        android:id="@+id/crop_button"
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:gravity="left|center_vertical"
+        android:text="Cropped Image"
+        android:textColor="@color/text"
+        android:textSize="@dimen/text_size_m"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        />
+
+    <ImageView
+        android:id="@+id/croppedImageView"
+        android:layout_margin="16dp"
+        android:layout_gravity="left"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="CROP"
-        android:layout_centerHorizontal="true"
-        android:layout_alignParentBottom="true"
-        android:layout_margin="32dp"
+        android:padding="0dp"
         />
 
-</RelativeLayout>
+</LinearLayout>
 ```
-
-
->**NOTE:** <br>The image will be maximized while maintaining the aspect ratio in the view area. The image size is calculated based on the size of the view. **It is not possible to match the size of the view on the size of the image.<br> WRAP_CONTENT parameter will be ignored.**
 
 
 
@@ -94,87 +154,95 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
 
         final CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+        final ImageView croppedImageView = (ImageView)findViewById(R.id.croppedImageView);
         final Button cropButton = (Button)findViewById(R.id.crop_button);
         cropButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                cropImageView.setImageBitmap(cropImageView.getCroppedBitmap());
+                croppedImageView.setImageBitmap(cropImageView.getCroppedBitmap());
             }
         });
     }
-
 }
 ```
 
-result
-
-![result](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_how_to.gif)
 
 ## Features
-###AspectRatioSupport
-The SimpleCropView supports fixed-aspect-ratio for cropping frame. Preset Ratio(FIT_IMAGE, 1_1, 4_3, 16_9...) and CustomRatio are available. 
+###CropMode
 
+The option to adjust aspect ratio for cropping image.
 
-```Java
+```
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
 ```
 
-`RATIO_1_1` is default value. If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_aspect_ratio.gif)
 
->---
->**What is CropMode?**
->Crop frame aspect ratio mode.
-
+>**Values:**
 >```
 RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_FREE
 ```
 
->`RATIO_FREE`: *This mode does not fix frame aspect ratio.*
->`RATIO_X_Y`: *fixed aspect ratio mode. ratioX:ratioY = X:Y.*
->`RATIO_FIT_IMAGE`: *fixed aspect ratio mode. ratioX:ratioY = (image width):(image height).*
+>`RATIO_FREE`: *This mode does not fix frame aspect ratio.*<br>
+`RATIO_X_Y`: *Fixed aspect ratio mode. ratioX:ratioY = X:Y.*<br>
+`RATIO_FIT_IMAGE`: *Fixed aspect ratio mode. ratioX:ratioY = (image width):(image height).*
 
->---
-
+>If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
 
 ###MinimumFrameSize
-Too small crop frame reduces the user experience. A simple solution is to set the minimum size of the frame.
-
+The SimpleCropView supports the minimum size of the image cropping frame in dp.<br>
+It avoid that the image cropping frame size become smaller than the minimum size.
 
 ```Java
-setMinFrameSizeInDp(int minDp);
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+cropImageView.setMinFrameSizeInDp(100);
 ```
 
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_minimum_size.gif)
 
 ###CustomFrame
-You can customize crop frame appearance easily. (color,stroke weight,handle size, and some attributes are supported.)
+The SimpleCropView provides following attributes for customizing view appearance.
 
-**Customize Color**
+**Color**
 
- `setBackgroundColor(int color);`,`setFrameColor(int color);`,`setOverlayColor(int color);`
+```
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+cropImageView.setBackgroundColor(getResources().getColor(android.R.color.black));
+cropImageView.setOverlayColor(0xBBFFFFFF);
+cropImageView.setFrameColor(0xFFFFFFFF);
+cropImageView.setHandleColor(getResources().getColor(R.color.handle));
+cropImageView.setGuideColor(getResources().getColor(android.R.color.black));
+```
 
-**Customize Stroke Weight & Handle Size**
-
-`setFrameStrokeWeightInDp(int dp);`,`setGuideStrokeWeightInDp(int dp);`,`setHandleSizeInDp(int dp);`
+**Stroke Weight & Handle Size**
+```
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+cropImageView.setFrameStrokeWeightInDp(3);
+cropImageView.setGuideStrokeWeightInDp(1);
+cropImageView.setHandleSizeInDp(getResources().getDimension(R.dimen.handle_size));
+```
 
 **Handle Touch Padding**
 
-If you want some additinal touch area for the crop frame handle, `setTouchPaddingInDp(int dp); ` may help you.
-The crop frame handle's touch area is a circle radius R. (R = handle size + touch padding).
+If you want some additinal touch area for the image cropping frame handle, `setTouchPaddingInDp(int dp); ` may help you.
+The handle's touch area is a circle radius R. (R = handle size + touch padding).
+If the touch padding is 0, the touch area circle is the same as handle circle.
 
-i.e.: 
-
-| Handle Circle Radius | Touch Padding | Touch Area Radius |
-|:---------:|:-----------:|:--------:|
-|24dp|0dp|24dp (Handle Circle = Touch Area Circle) |
-|16dp|8dp|24dp (Touch Area Circle > Handle Circle)|
+```
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+cropImageView.setTouchPadding(16);
+```
 
 
-**Guideline and Handle Visiblity**
+**Guide and Handle Visibility**
 
-`setHandleShowMode(CropImageView.ShowMode mode)`, `setGuideShowMode(CropImageView.ShowMode mode)`
+```
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+cropImageView.setHandleShowMode(CropImageView.ShowMode.SHOW_ALWAYS);
+cropImageView.setGuideShowMode(CropImageView.ShowMode.SHOW_ON_TOUCH);
+```
 
-###Auto Save/Restore View State
-The SimpleCropView save/restore its own view state by itself. So you have to do nothing about saving the view state.
 
 ##XML Attributes
 XML code sample here.
@@ -191,7 +259,9 @@ XML code sample here.
         custom:backgroundColor="@color/background_material_dark"
         custom:overlayColor="#66000000"
         custom:frameColor="@android:color/white"
-		custom:frameStrokeWeight="3dp"
+        custom:handleColor="@android:color/white"
+        custom:guideColor="#BBFFFFFF"
+        custom:frameStrokeWeight="3dp"
         custom:guideStrokeWeight="1dp"
         custom:handleSize="32dp"
         custom:touchPadding="0dp"
@@ -209,20 +279,20 @@ XML code sample here.
 	</tr>
 	<tr>
 		<td>custom:imgSrc</td>
-		<td>setImageResource(int resId)<br>void setImageBitmap(Bitmap bitmap)</td>
+		<td>setImageResource(int resId)<br>setImageBitmap(Bitmap bitmap)</td>
 		<td>Set source image.</td>
 	</tr>
 	<tr>
 		<td>custom:cropMode</td>
 		<td>setCropMode(CropImageView.CropMode mode)</td>
 		<td>Set crop mode.<i><br><br>
-・whether to fix the aspect ratio of the crop frame
-<br>・the aspect ratio of the crop frame for fixed-aspect-ratio</i></td>
+・whether to fix the aspect ratio of the image cropping frame
+<br>・the aspect ratio of the image cropping frame for fixed-aspect-ratio</i></td>
 	</tr>
 		<tr>
 		<td>custom:minFrameSize</td>
 		<td>setMinFrameSizeInDp(int minDp)</td>
-		<td>Set crop frame minimum size in density-independent pixels.</td>
+		<td>Set the image cropping frame minimum size in density-independent pixels.</td>
 	</tr>
 	<tr>
 		<td>custom:backgroundColor</td>
@@ -237,7 +307,17 @@ XML code sample here.
 	<tr>
 		<td>custom:frameColor</td>
 		<td>setFrameColor(int frameColor)</td>
-		<td>Set crop frame color.</td>
+		<td>Set the image cropping frame color.</td>
+	</tr>
+	<tr>
+		<td>custom:handleColor</td>
+		<td>setHandleColor(int frameColor)</td>
+		<td>Set the handle color.</td>
+	</tr>
+	<tr>
+		<td>custom:guideColor</td>
+		<td>setGuideColor(int frameColor)</td>
+		<td>Set the guide color.</td>
 	</tr>
 	<tr>
 		<td>custom:handleSize</td>
@@ -247,7 +327,7 @@ XML code sample here.
 	<tr>
 		<td>custom:touchPadding</td>
 		<td>setTouchPaddingInDp(int paddingDp)</td>
-		<td>Set crop frame handle touch padding(touch area) in density-independent pixels.<br><br><i>handle touch area : a circle of radius R.<br>(R = handle size + touch padding)</i></td>
+		<td>Set the image cropping frame handle touch padding(touch area) in density-independent pixels.<br><br><i>handle touch area : a circle of radius R.<br>(R = handle size + touch padding)</i></td>
 	</tr>
 
 	<tr>
@@ -273,7 +353,7 @@ XML code sample here.
 	<tr>
 		<td>custom:cropEnabled</td>
 		<td>setCropEnabled(boolean enabled)</td>
-		<td>Set whether to show crop frame.</td>
+		<td>Set whether to show the image cropping frame.</td>
 	</tr>
 	
 </table>
