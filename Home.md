@@ -14,7 +14,6 @@ Implementation is very simple, it ends in three steps.
 
 ###Easily Customizable UI
 [![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb1.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase1.jpg)
-[![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb2.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase2.jpg)
 [![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb3.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase3.jpg)
 [![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb4.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase4.jpg)
 [![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb5.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase5.jpg)
@@ -248,7 +247,7 @@ cropImageView.setTouchPadding(16);
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/handle-touch-padding.png)
 
-**Guide and Handle Visibility**
+**Handle & Guide ShowMode**
 
 ```
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
@@ -256,6 +255,27 @@ cropImageView.setHandleShowMode(CropImageView.ShowMode.SHOW_ALWAYS);
 cropImageView.setGuideShowMode(CropImageView.ShowMode.SHOW_ON_TOUCH);
 ```
 
+<table>
+<tr>
+<td>Handle: SHOW_ALWAYS<br>Guide: SHOW_ALWAYS</td>
+<td>Handle: NOT_SHOW<br>Guide: NOT_SHOW</td>
+<td>Handle: SHOW_ALWAYS<br>Guide: NOT_SHOW</td>
+<td>Handle: SHOW_ALWAYS<br>Guide: SHOW_ON_TOUCH</td>
+<td>Handle: SHOW_ALWAYS<br>Guide: NOT_SHOW</td>
+</tr>
+<tr>
+<td><center><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/show_handle_and_guide.jpg" width="100%"></center></td>
+<td><center><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/not_show_handle_and_guide.jpg" width="100%"></center></td>
+<td><center><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/show_handle_only.jpg" width="100%"></center></td>
+<td><center><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_guide_show_on_touch.gif" width="100%"></center></td>
+<td><center><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_handle_show_on_touch.gif" width="100%"></center></td>
+</tr>
+</table>
+
+>**Values:**
+>```
+SHOW_ALWAYS, NOT_SHOW, SHOW_ON_TOUCH
+```
 
 ##XML Attributes
 XML code sample here.
