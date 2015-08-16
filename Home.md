@@ -257,18 +257,34 @@ cropImageView.setGuideShowMode(CropImageView.ShowMode.SHOW_ON_TOUCH);
 
 <table>
 <tr>
-<td>Handle: SHOW_ALWAYS<br>Guide: SHOW_ALWAYS</td>
-<td>Handle: NOT_SHOW<br>Guide: NOT_SHOW</td>
-<td>Handle: SHOW_ALWAYS<br>Guide: NOT_SHOW</td>
-<td>Handle: SHOW_ALWAYS<br>Guide: SHOW_ON_TOUCH</td>
-<td>Handle: SHOW_ALWAYS<br>Guide: NOT_SHOW</td>
+<td>Handle ShowMode</td>
+<td>Guide ShowMode</td>
+<td>Appearance</td>
 </tr>
 <tr>
-<td><center><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/show_handle_and_guide.jpg" width="100%"></center></td>
-<td><center><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/not_show_handle_and_guide.jpg" width="100%"></center></td>
-<td><center><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/show_handle_only.jpg" width="100%"></center></td>
-<td><center><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_guide_show_on_touch.gif" width="100%"></center></td>
-<td><center><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_handle_show_on_touch.gif" width="100%"></center></td>
+<td>SHOW_ALWAYS</td>
+<td>SHOW_ALWAYS</td>
+<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/show_handle_and_guide.jpg" width="100%"></td>
+</tr>
+<tr>
+<td>NOT_SHOW</td>
+<td>NOT_SHOW</td>
+<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/not_show_handle_and_guide.jpg" width="100%"></td>
+</tr>
+<tr>
+<td>SHOW_ALWAYS</td>
+<td>NOT_SHOW</td>
+<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/show_handle_only.jpg" width="100%"></td>
+</tr>
+<tr>
+<td>SHOW_ALWAYS</td>
+<td>SHOW_ON_TOUCH</td>
+<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_guide_show_on_touch.gif" width="100%"></td>
+</tr>
+<tr>
+<td>SHOW_ON_TOUCH</td>
+<td>NOT_SHOW</td>
+<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_handle_show_on_touch.gif" width="100%"></td>
 </tr>
 </table>
 
