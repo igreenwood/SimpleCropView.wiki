@@ -51,7 +51,7 @@ dependencies {
 
 
 
-## How To Use
+## How does it work?
 
 ###Demo
 
@@ -88,7 +88,7 @@ dependencies {
                 android:layout_centerVertical="true"
                 android:text="SimpleCropView"
                 android:textColor="@color/text"
-                android:textSize="@dimen/text_size_m"
+                android:textSize="@dimen/text_size_s"
                 />
 
             <Button
@@ -97,7 +97,7 @@ dependencies {
                 android:layout_height="wrap_content"
                 android:layout_alignParentRight="true"
                 android:layout_centerVertical="true"
-                android:layout_margin="8dp"
+                android:layout_margin="16dp"
                 android:text="CROP"
                 android:background="@color/text"
                 android:textSize="@dimen/text_size_s"
@@ -113,33 +113,38 @@ dependencies {
         android:layout_width="match_parent"
         android:layout_height="250dp"
         android:padding="16dp"
+        custom:backgroundColor="@color/base"
         custom:handleColor="@color/handle"
         custom:guideColor="@color/guide"
         custom:overlayColor="@color/overlay"
-        custom:frameColor="@color/handle"
+        custom:frameColor="@color/frame"
         custom:cropMode="ratio_16_9"
-        custom:frameStrokeWeight="2dp"
+        custom:frameStrokeWeight="1dp"
         custom:guideStrokeWeight="1dp"
-        custom:handleSize="16dp"
-        custom:touchPadding="8dp"
+        custom:guideShowMode="show_on_touch"
+        custom:handleShowMode="show_always"
+        custom:handleSize="8dp"
+        custom:minFrameSize="100dp"
         custom:imgSrc="@mipmap/sample5"
+        custom:touchPadding="8dp"
         />
 
     <TextView
         android:layout_width="match_parent"
-        android:layout_height="36dp"
-        android:gravity="left|center_vertical"
+        android:layout_height="wrap_content"
+        android:gravity="center"
         android:text="Cropped Image"
         android:textColor="@color/text"
-        android:textSize="@dimen/text_size_m"
-        android:layout_marginLeft="16dp"
-        android:layout_marginRight="16dp"
+        android:textSize="@dimen/text_size_s"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="0dp"
         />
+
 
     <ImageView
         android:id="@+id/croppedImageView"
         android:layout_margin="16dp"
-        android:layout_gravity="left"
+        android:layout_gravity="center"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:padding="0dp"
