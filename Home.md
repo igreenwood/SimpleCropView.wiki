@@ -257,9 +257,9 @@ cropImageView.setGuideShowMode(CropImageView.ShowMode.SHOW_ON_TOUCH);
 
 <table>
 <tr>
-<td><center>Handle ShowMode</center></td>
-<td><center>Guide ShowMode</center></td>
-<td><center>Appearance</center></td>
+<td><b>Handle ShowMode</b></td>
+<td><b>Guide ShowMode</b></td>
+<td><b>Appearance</b></td>
 </tr>
 <tr>
 <td>SHOW_ALWAYS</td>
