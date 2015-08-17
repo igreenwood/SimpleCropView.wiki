@@ -1,7 +1,7 @@
 #SimpleCropView
 The SimpleCropView is an image cropping library for Android. <br>It simplify your code for cropping image and provides easily customizable UI.
 
-![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/da1.png)
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/cover-art.png)
 
 ###Simple Implementation
 Implementation is very simple, it ends in three steps.
@@ -13,6 +13,13 @@ Implementation is very simple, it ends in three steps.
 >**Note:** <br>The image is scaled to fit the size of the view by maintaining the aspect ratio. Any remaining area of the view's bounds is transparent. **It is not possible to match the size of the view on the size of the image.<br> WRAP_CONTENT parameter will be ignored.**
 
 ###Easily Customizable UI
+[![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb1.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase1.jpg)
+[![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb3.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase3.jpg)
+[![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb4.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase4.jpg)
+[![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb5.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase5.jpg)
+[![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb6.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase6.jpg)
+[![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb7.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase7.jpg)
+
 Whether appearance of the View can fit your application, it is a very important issue.
 
 The SimpleCropView provides following attributes for customizing view appearance.
@@ -48,7 +55,7 @@ dependencies {
 
 ###Demo
 
-![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_how_to.gif)
+![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_basic_usage.gif)
 
 ###Code
 
@@ -177,7 +184,7 @@ CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
 ```
 
-![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_aspect_ratio.gif)
+![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_crop_mode.gif)
 
 >**Values:**
 >```
@@ -199,7 +206,7 @@ CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setMinFrameSizeInDp(100);
 ```
 
-![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/demo_minimum_size.gif)
+![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_minimum_frame_size.gif)
 
 ###CustomFrame
 The SimpleCropView provides following attributes for customizing view appearance.
@@ -215,6 +222,8 @@ cropImageView.setHandleColor(getResources().getColor(R.color.handle));
 cropImageView.setGuideColor(getResources().getColor(android.R.color.black));
 ```
 
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/color-attributes.png)
+
 **Stroke Weight & Handle Size**
 ```
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
@@ -222,6 +231,8 @@ cropImageView.setFrameStrokeWeightInDp(3);
 cropImageView.setGuideStrokeWeightInDp(1);
 cropImageView.setHandleSizeInDp(getResources().getDimension(R.dimen.handle_size));
 ```
+
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/size-attributes.png)
 
 **Handle Touch Padding**
 
@@ -234,8 +245,9 @@ CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setTouchPadding(16);
 ```
 
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/handle-touch-padding.png)
 
-**Guide and Handle Visibility**
+**Handle & Guide ShowMode**
 
 ```
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
@@ -243,6 +255,43 @@ cropImageView.setHandleShowMode(CropImageView.ShowMode.SHOW_ALWAYS);
 cropImageView.setGuideShowMode(CropImageView.ShowMode.SHOW_ON_TOUCH);
 ```
 
+<table>
+<tr>
+<td>Handle ShowMode</td>
+<td>Guide ShowMode</td>
+<td>Appearance</td>
+</tr>
+<tr>
+<td>SHOW_ALWAYS</td>
+<td>SHOW_ALWAYS</td>
+<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/show_handle_and_guide.jpg" width="100%"></td>
+</tr>
+<tr>
+<td>NOT_SHOW</td>
+<td>NOT_SHOW</td>
+<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/not_show_handle_and_guide.jpg" width="100%"></td>
+</tr>
+<tr>
+<td>SHOW_ALWAYS</td>
+<td>NOT_SHOW</td>
+<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/show_handle_only.jpg" width="100%"></td>
+</tr>
+<tr>
+<td>SHOW_ALWAYS</td>
+<td>SHOW_ON_TOUCH</td>
+<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_guide_show_on_touch.gif" width="100%"></td>
+</tr>
+<tr>
+<td>SHOW_ON_TOUCH</td>
+<td>NOT_SHOW</td>
+<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_handle_show_on_touch.gif" width="100%"></td>
+</tr>
+</table>
+
+>**Values:**
+>```
+SHOW_ALWAYS, NOT_SHOW, SHOW_ON_TOUCH
+```
 
 ##XML Attributes
 XML code sample here.
