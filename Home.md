@@ -186,7 +186,7 @@ public class MainActivity extends Activity {
 
 The option to adjust aspect ratio for cropping image.
 
-```
+```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
 ```
@@ -208,7 +208,7 @@ RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_
 The SimpleCropView supports the minimum size of the image cropping frame in dp.<br>
 It avoid that the image cropping frame size become smaller than the minimum size.
 
-```Java
+```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setMinFrameSizeInDp(100);
 ```
@@ -220,7 +220,7 @@ The SimpleCropView provides following attributes for customizing view appearance
 
 **Color**
 
-```
+```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setBackgroundColor(getResources().getColor(android.R.color.black));
 cropImageView.setOverlayColor(0xBBFFFFFF);
@@ -232,7 +232,8 @@ cropImageView.setGuideColor(getResources().getColor(android.R.color.black));
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/color-attributes.png)
 
 **Stroke Weight & Handle Size**
-```
+
+```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setFrameStrokeWeightInDp(3);
 cropImageView.setGuideStrokeWeightInDp(1);
@@ -247,7 +248,7 @@ If you want some additinal touch area for the image cropping frame handle, `setT
 The handle's touch area is a circle radius R. (R = handle size + touch padding).
 If the touch padding is 0, the touch area circle is the same as handle circle.
 
-```
+```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setTouchPadding(16);
 ```
@@ -256,7 +257,7 @@ cropImageView.setTouchPadding(16);
 
 **Handle & Guide ShowMode**
 
-```
+```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setHandleShowMode(CropImageView.ShowMode.SHOW_ALWAYS);
 cropImageView.setGuideShowMode(CropImageView.ShowMode.SHOW_ON_TOUCH);
