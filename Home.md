@@ -3,6 +3,8 @@ The SimpleCropView is an image cropping library for Android. <br>It simplify you
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/cover-art.png)
 
+##Description
+
 ###Simple Implementation
 Implementation is very simple, it ends in three steps.
 
@@ -38,7 +40,7 @@ The SimpleCropView provides following attributes for customizing view appearance
 
 
 ## Download
-**build.gradle**
+Include the following dependency in your build.gradle file.
 
 ```
 repositories {
@@ -57,11 +59,37 @@ dependencies {
 
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_basic_usage.gif)
 
-###Code
+###Usage
+For a working implementation of this project see the `simplecropview-sample`.
+
+
+**MainActivity.java**
+
+```java
+public class MainActivity extends Activity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        final CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+        final ImageView croppedImageView = (ImageView)findViewById(R.id.croppedImageView);
+        final Button cropButton = (Button)findViewById(R.id.crop_button);
+        cropButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                croppedImageView.setImageBitmap(cropImageView.getCroppedBitmap());
+            }
+        });
+    }
+}
+```
+
 
 **activity_main.xml**
 
-```
+```xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:tools="http://schemas.android.com/tools"
               android:layout_width="match_parent"
@@ -152,32 +180,6 @@ dependencies {
 
 </LinearLayout>
 ```
-
-
-
-**MainActivity.java**
-
-```
-public class MainActivity extends Activity {
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-
-        final CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
-        final ImageView croppedImageView = (ImageView)findViewById(R.id.croppedImageView);
-        final Button cropButton = (Button)findViewById(R.id.crop_button);
-        cropButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                croppedImageView.setImageBitmap(cropImageView.getCroppedBitmap());
-            }
-        });
-    }
-}
-```
-
 
 ## Features
 ###CropMode
