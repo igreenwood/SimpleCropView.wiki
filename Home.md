@@ -3,6 +3,8 @@ The SimpleCropView is an image cropping library for Android. <br>It simplify you
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/cover-art.png)
 
+##Description
+
 ###Simple Implementation
 Implementation is very simple, it ends in three steps.
 
@@ -12,7 +14,7 @@ Implementation is very simple, it ends in three steps.
 
 >**Note:** <br>The image is scaled to fit the size of the view by maintaining the aspect ratio. Any remaining area of the view's bounds is transparent. **It is not possible to match the size of the view on the size of the image.<br> WRAP_CONTENT parameter will be ignored.**
 
-###Easily Customizable UI
+###Customization
 [![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb1.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase1.jpg)
 [![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb3.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase3.jpg)
 [![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb4.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase4.jpg)
@@ -38,7 +40,7 @@ The SimpleCropView provides following attributes for customizing view appearance
 
 
 ## Download
-**build.gradle**
+Include the following dependency in your build.gradle file.
 
 ```
 repositories {
@@ -51,17 +53,43 @@ dependencies {
 
 
 
-## How To Use
+## How does it work?
 
 ###Demo
 
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_basic_usage.gif)
 
-###Code
+###Usage
+For a working implementation of this project see the `simplecropview-sample`.
+
+
+**MainActivity.java**
+
+```java
+public class MainActivity extends Activity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        final CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+        final ImageView croppedImageView = (ImageView)findViewById(R.id.croppedImageView);
+        final Button cropButton = (Button)findViewById(R.id.crop_button);
+        cropButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                croppedImageView.setImageBitmap(cropImageView.getCroppedBitmap());
+            }
+        });
+    }
+}
+```
+
 
 **activity_main.xml**
 
-```
+```xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:tools="http://schemas.android.com/tools"
               android:layout_width="match_parent"
@@ -88,7 +116,7 @@ dependencies {
                 android:layout_centerVertical="true"
                 android:text="SimpleCropView"
                 android:textColor="@color/text"
-                android:textSize="@dimen/text_size_m"
+                android:textSize="@dimen/text_size_s"
                 />
 
             <Button
@@ -97,7 +125,7 @@ dependencies {
                 android:layout_height="wrap_content"
                 android:layout_alignParentRight="true"
                 android:layout_centerVertical="true"
-                android:layout_margin="8dp"
+                android:layout_margin="16dp"
                 android:text="CROP"
                 android:background="@color/text"
                 android:textSize="@dimen/text_size_s"
@@ -113,33 +141,38 @@ dependencies {
         android:layout_width="match_parent"
         android:layout_height="250dp"
         android:padding="16dp"
+        custom:backgroundColor="@color/base"
         custom:handleColor="@color/handle"
         custom:guideColor="@color/guide"
         custom:overlayColor="@color/overlay"
-        custom:frameColor="@color/handle"
+        custom:frameColor="@color/frame"
         custom:cropMode="ratio_16_9"
-        custom:frameStrokeWeight="2dp"
+        custom:frameStrokeWeight="1dp"
         custom:guideStrokeWeight="1dp"
-        custom:handleSize="16dp"
-        custom:touchPadding="8dp"
+        custom:guideShowMode="show_on_touch"
+        custom:handleShowMode="show_always"
+        custom:handleSize="8dp"
+        custom:minFrameSize="100dp"
         custom:imgSrc="@mipmap/sample5"
+        custom:touchPadding="8dp"
         />
 
     <TextView
         android:layout_width="match_parent"
-        android:layout_height="36dp"
-        android:gravity="left|center_vertical"
+        android:layout_height="wrap_content"
+        android:gravity="center"
         android:text="Cropped Image"
         android:textColor="@color/text"
-        android:textSize="@dimen/text_size_m"
-        android:layout_marginLeft="16dp"
-        android:layout_marginRight="16dp"
+        android:textSize="@dimen/text_size_s"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="0dp"
         />
+
 
     <ImageView
         android:id="@+id/croppedImageView"
         android:layout_margin="16dp"
-        android:layout_gravity="left"
+        android:layout_gravity="center"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:padding="0dp"
@@ -148,38 +181,12 @@ dependencies {
 </LinearLayout>
 ```
 
-
-
-**MainActivity.java**
-
-```
-public class MainActivity extends Activity {
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-
-        final CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
-        final ImageView croppedImageView = (ImageView)findViewById(R.id.croppedImageView);
-        final Button cropButton = (Button)findViewById(R.id.crop_button);
-        cropButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                croppedImageView.setImageBitmap(cropImageView.getCroppedBitmap());
-            }
-        });
-    }
-}
-```
-
-
 ## Features
 ###CropMode
 
 The option to adjust aspect ratio for cropping image.
 
-```
+```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
 ```
@@ -201,7 +208,7 @@ RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_
 The SimpleCropView supports the minimum size of the image cropping frame in dp.<br>
 It avoid that the image cropping frame size become smaller than the minimum size.
 
-```Java
+```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setMinFrameSizeInDp(100);
 ```
@@ -213,7 +220,7 @@ The SimpleCropView provides following attributes for customizing view appearance
 
 **Color**
 
-```
+```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setBackgroundColor(getResources().getColor(android.R.color.black));
 cropImageView.setOverlayColor(0xBBFFFFFF);
@@ -225,7 +232,8 @@ cropImageView.setGuideColor(getResources().getColor(android.R.color.black));
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/color-attributes.png)
 
 **Stroke Weight & Handle Size**
-```
+
+```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setFrameStrokeWeightInDp(3);
 cropImageView.setGuideStrokeWeightInDp(1);
@@ -240,7 +248,7 @@ If you want some additinal touch area for the image cropping frame handle, `setT
 The handle's touch area is a circle radius R. (R = handle size + touch padding).
 If the touch padding is 0, the touch area circle is the same as handle circle.
 
-```
+```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setTouchPadding(16);
 ```
@@ -249,7 +257,7 @@ cropImageView.setTouchPadding(16);
 
 **Handle & Guide ShowMode**
 
-```
+```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setHandleShowMode(CropImageView.ShowMode.SHOW_ALWAYS);
 cropImageView.setGuideShowMode(CropImageView.ShowMode.SHOW_ON_TOUCH);
@@ -257,9 +265,9 @@ cropImageView.setGuideShowMode(CropImageView.ShowMode.SHOW_ON_TOUCH);
 
 <table>
 <tr>
-<td>Handle ShowMode</td>
-<td>Guide ShowMode</td>
-<td>Appearance</td>
+<td><b>Handle ShowMode</b></td>
+<td><b>Guide ShowMode</b></td>
+<td><b>Appearance</b></td>
 </tr>
 <tr>
 <td>SHOW_ALWAYS</td>
@@ -296,7 +304,7 @@ SHOW_ALWAYS, NOT_SHOW, SHOW_ON_TOUCH
 ##XML Attributes
 XML code sample here.
 
-```XML
+```xml
     <com.isseiaoki.simplecropview.CropImageView
         android:id="@+id/cropImageView"
         android:layout_width="match_parent"
