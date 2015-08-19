@@ -1,7 +1,8 @@
-#SimpleCropView
-The SimpleCropView is an image cropping library for Android. <br>It simplify your code for cropping image and provides easily customizable UI.
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/cover-art.png)
+
+#SimpleCropView
+The SimpleCropView is an image cropping library for Android. <br>It simplify your code for cropping image and provides easily customizable UI.
 
 ##Description
 
@@ -21,8 +22,6 @@ Implementation is very simple, it ends in three steps.
 [![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb5.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase5.jpg)
 [![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb6.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase6.jpg)
 [![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/thumbnails/thumb7.jpg)](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/showcase7.jpg)
-
-Whether appearance of the View can fit your application, it is a very important issue.
 
 The SimpleCropView provides following attributes for customizing view appearance.
 
@@ -215,7 +214,7 @@ cropImageView.setMinFrameSizeInDp(100);
 
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_minimum_frame_size.gif)
 
-###CustomFrame
+###Customization
 The SimpleCropView provides following attributes for customizing view appearance.
 
 **Color**
@@ -244,9 +243,10 @@ cropImageView.setHandleSizeInDp(getResources().getDimension(R.dimen.handle_size)
 
 **Handle Touch Padding**
 
-If you want some additinal touch area for the image cropping frame handle, `setTouchPaddingInDp(int dp); ` may help you.
+If you want some additinal touch area for the image cropping frame handle,<br>
+`setTouchPaddingInDp(int dp); ` may help you.
 The handle's touch area is a circle radius R. (R = handle size + touch padding).
-If the touch padding is 0, the touch area circle is the same as handle circle.
+If the touch padding is 0, the touch area circle is the same as the handle circle.
 
 ```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
