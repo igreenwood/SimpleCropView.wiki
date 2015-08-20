@@ -26,7 +26,7 @@ dependencies {
 
 #####Add the `com.isseiaoki.simplecropview.CropImageView` to your layout XML file.
 
-**NOTE:** The image is scaled to fit the size of the view by maintaining the aspect ratio. `WRAP_CONTENT` will be ignored.
+>**NOTE:** The image is scaled to fit the size of the view by maintaining the aspect ratio. `WRAP_CONTENT` will be ignored.
 
 ```xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
