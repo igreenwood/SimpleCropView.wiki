@@ -10,7 +10,21 @@ Supported on API Level 9 and above.
 
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_basic_usage.gif)
 
-## Download
+##Table of Contents
+* [Download](#Download) 
+* [Basic Usage](#Basic Usage) 
+* [Customization](#Customization) 
+  * [CropMode](#CropMode)
+  * [MinimumFrameSize](#MinimumFrameSize)
+  * [Color](#Color)
+  * [Stroke Weight and Handle Size](#Stroke Weight and Handle Size)
+  * [Handle Touch Padding](#Handle Touch Padding)
+  * [Handle and Guide ShowMode](#Handle and Guide ShowMode)
+* [XML Attributes](#XML Attributes) 
+* [License](#License) 
+* [Developed By](#Developed By) 
+
+##Download
 Include the following dependency in your `build.gradle` file.
 
 ```groovy
@@ -241,7 +255,7 @@ XML sample here.
 | handleShowMode | setHandleShowMode(CropImageView.ShowMode mode) | Set handle show mode. |
 | cropEnabled | setCropEnabled(boolean enabled) | Set whether to show the image cropping frame. |
 
-## License
+##License
 ```
 The MIT License (MIT)
 
@@ -266,8 +280,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Author
-[IsseiAoki](https://github.com/IsseiAoki)
-
-## Contact
-i.greenwood.dev@gmail.com
+##Developed By
+ * Issei Aoki - <i.greenwood.dev@gmail.com>
