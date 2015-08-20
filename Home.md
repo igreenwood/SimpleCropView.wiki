@@ -19,7 +19,7 @@ Supported on API Level 9 and above.
   * [Color](#color)
   * [Stroke Weight and Handle Size](#stroke-weight-and-handle-size)
   * [Handle Touch Padding](#handle-touch-padding)
-  * [Handle and Guide ShowMode](#handle-and-guide-showMode)
+  * [Handle and Guide ShowMode](#handle-and-guide-showmode)
 * [XML Attributes](#xml-attributes) 
 * [License](#license) 
 * [Developed By](#developed-by) 
