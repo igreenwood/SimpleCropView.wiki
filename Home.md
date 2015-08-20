@@ -13,7 +13,7 @@ Supported on API Level 9 and above.
 ## Download
 Include the following dependency in your `build.gradle` file.
 
-```
+```groovy
 repositories {
     jcenter()
 }
