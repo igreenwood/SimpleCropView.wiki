@@ -21,8 +21,8 @@ Supported on API Level 9 and above.
   * [Handle Touch Padding](#handle-touch-padding)
   * [Handle and Guide ShowMode](#handle-and-guide-showmode)
 * [XML Attributes](#xml-attributes) 
-* [License](#license) 
 * [Developed By](#developed-by) 
+* [License](#license) 
 
 ##Download
 Include the following dependency in your `build.gradle` file.
@@ -255,6 +255,9 @@ XML sample here.
 | handleShowMode | setHandleShowMode(CropImageView.ShowMode mode) | Set handle show mode. |
 | cropEnabled | setCropEnabled(boolean enabled) | Set whether to show the image cropping frame. |
 
+##Developed By
+ * Issei Aoki - <i.greenwood.dev@gmail.com>
+
 ##License
 ```
 The MIT License (MIT)
@@ -279,6 +282,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-
-##Developed By
- * Issei Aoki - <i.greenwood.dev@gmail.com>
