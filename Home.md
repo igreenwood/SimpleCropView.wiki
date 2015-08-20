@@ -18,7 +18,7 @@ repositories {
     jcenter()
 }
 dependencies {
-    compile 'com.isseiaoki:simplecropview:1.0.6'
+    compile 'com.isseiaoki:simplecropview:1.0.7'
 }
 ```
 
