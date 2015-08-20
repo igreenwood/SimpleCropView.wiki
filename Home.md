@@ -12,17 +12,17 @@ Supported on API Level 9 and above.
 
 ##Table of Contents
 * [Download](#download) 
-* [Basic Usage](#basicusage) 
-* [Customization](#Customization) 
-  * [CropMode](#CropMode)
-  * [MinimumFrameSize](#MinimumFrameSize)
-  * [Color](#Color)
-  * [Stroke Weight and Handle Size](#Stroke Weight and Handle Size)
-  * [Handle Touch Padding](#Handle Touch Padding)
-  * [Handle and Guide ShowMode](#Handle and Guide ShowMode)
-* [XML Attributes](#XML Attributes) 
-* [License](#License) 
-* [Developed By](#Developed By) 
+* [Basic Usage](#basic-usage) 
+* [Customization](#customization) 
+  * [CropMode](#cropmode)
+  * [MinimumFrameSize](#minimumframesize)
+  * [Color](#color)
+  * [Stroke Weight and Handle Size](#stroke-weight-and-handle-size)
+  * [Handle Touch Padding](#handle-touch-padding)
+  * [Handle and Guide ShowMode](#handle-and-guide-showMode)
+* [XML Attributes](#xml-attributes) 
+* [License](#license) 
+* [Developed By](#developed-by) 
 
 ##Download
 Include the following dependency in your `build.gradle` file.
