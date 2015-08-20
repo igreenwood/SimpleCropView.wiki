@@ -24,7 +24,7 @@ dependencies {
 
 ##Basic Usage
 
-#####Add the `com.isseiaoki.simplecropview.CropImageView` to your layout XML file.
+Add the `com.isseiaoki.simplecropview.CropImageView` to your layout XML file.
 
 >**NOTE:** The image is scaled to fit the size of the view by maintaining the aspect ratio. `WRAP_CONTENT` will be ignored.
 
@@ -64,7 +64,7 @@ dependencies {
 ```
 
 
-#####Set image, and get cropped image.
+Set image, and get cropped image.
 
 
 ```java
@@ -115,22 +115,22 @@ CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
 cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
 ```
 
-![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_crop_mode.gif)
-
->**Values:**
+>**CropMode Values:**
 >```
 RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_FREE
 ```
 
->`RATIO_FREE`:  *non-fixed aspect ratio mode*<br>
-`RATIO_X_Y`:  *fixed aspect ratio mode*<br>
-`RATIO_FIT_IMAGE`:  *fixed aspect ratio mode: The same aspect ratio as the original photo.*
+>`RATIO_FREE`:  *non-Fixed aspect ratio mode*<br>
+`RATIO_X_Y`:  *Fixed aspect ratio mode*<br>
+`RATIO_FIT_IMAGE`:  *Fixed aspect ratio mode. The same aspect ratio as the original photo.*
 
 >If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
 
+![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_crop_mode.gif)
+
+
 ###MinimumFrameSize
-The SimpleCropView supports the minimum size of the image cropping frame in dp.<br>
-It avoid that the image cropping frame size become smaller than the minimum size.
+The minimum size of the image cropping frame in dp.
 
 ```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
@@ -152,7 +152,7 @@ cropImageView.setGuideColor(getResources().getColor(R.color.guide));
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/color-attributes.png)
 
-###Stroke Weight & Handle Size
+###Stroke Weight and Handle Size
 
 ```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
@@ -165,8 +165,7 @@ cropImageView.setHandleSizeInDp(getResources().getDimension(R.dimen.handle_size)
 
 ###Handle Touch Padding
 
-If you want some additinal touch area for the image cropping frame handle,<br>
-`setTouchPaddingInDp(int dp) ` may help you.
+Additional touch area for the image cropping frame handle.
 
 ```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
@@ -175,7 +174,7 @@ cropImageView.setTouchPadding(16);
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/handle-touch-padding.png)
 
-###Handle & Guide ShowMode
+###Handle and Guide ShowMode
 
 ```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
@@ -183,46 +182,22 @@ cropImageView.setHandleShowMode(CropImageView.ShowMode.SHOW_ALWAYS);
 cropImageView.setGuideShowMode(CropImageView.ShowMode.SHOW_ON_TOUCH);
 ```
 
-<table>
-<tr>
-<td><b>Handle ShowMode</b></td>
-<td><b>Guide ShowMode</b></td>
-<td><b>Appearance</b></td>
-</tr>
-<tr>
-<td>SHOW_ALWAYS</td>
-<td>SHOW_ALWAYS</td>
-<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/show_handle_and_guide.jpg" width="100%"></td>
-</tr>
-<tr>
-<td>NOT_SHOW</td>
-<td>NOT_SHOW</td>
-<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/not_show_handle_and_guide.jpg" width="100%"></td>
-</tr>
-<tr>
-<td>SHOW_ALWAYS</td>
-<td>NOT_SHOW</td>
-<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/show_handle_only.jpg" width="100%"></td>
-</tr>
-<tr>
-<td>SHOW_ALWAYS</td>
-<td>SHOW_ON_TOUCH</td>
-<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_guide_show_on_touch.gif" width="100%"></td>
-</tr>
-<tr>
-<td>SHOW_ON_TOUCH</td>
-<td>NOT_SHOW</td>
-<td><img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_handle_show_on_touch.gif" width="100%"></td>
-</tr>
-</table>
-
->**Values:**
+>**ShowMode Values:**
 >```
 SHOW_ALWAYS, NOT_SHOW, SHOW_ON_TOUCH
 ```
 
+| Handle ShowMode | Guide ShowMode | Appearance |
+|:-------------:|:-------------:|:-----:|
+| SHOW_ALWAYS | SHOW_ALWAYS | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/show_handle_and_guide.jpg" width="100%"> |
+| NOT_SHOW | NOT_SHOW | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/not_show_handle_and_guide.jpg" width="100%"> |
+| SHOW_ALWAYS | NOT_SHOW | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/show_handle_only.jpg" width="100%"> |
+| SHOW_ALWAYS | SHOW_ON_TOUCH | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_guide_show_on_touch.gif" width="100%"> |
+| SHOW_ON_TOUCH | NOT_SHOW | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_handle_show_on_touch.gif" width="100%"> |
+
+
 ##XML Attributes
-XML code sample here.
+XML sample here.
 
 ```xml
     <com.isseiaoki.simplecropview.CropImageView
