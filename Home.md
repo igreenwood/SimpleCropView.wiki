@@ -139,11 +139,11 @@ cropImageView.setMinFrameSizeInDp(100);
 
 ```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
-cropImageView.setBackgroundColor(getResources().getColor(android.R.color.black));
-cropImageView.setOverlayColor(0xBBFFFFFF);
-cropImageView.setFrameColor(0xFFFFFFFF);
+cropImageView.setBackgroundColor(0xFFFFFFFB);
+cropImageView.setOverlayColor(0xAA1C1C1C);
+cropImageView.setFrameColor(getResources().getColor(R.color.frame));
 cropImageView.setHandleColor(getResources().getColor(R.color.handle));
-cropImageView.setGuideColor(getResources().getColor(android.R.color.black));
+cropImageView.setGuideColor(getResources().getColor(R.color.guide));
 ```
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/graphic/color-attributes.png)
@@ -152,7 +152,7 @@ cropImageView.setGuideColor(getResources().getColor(android.R.color.black));
 
 ```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
-cropImageView.setFrameStrokeWeightInDp(3);
+cropImageView.setFrameStrokeWeightInDp(1);
 cropImageView.setGuideStrokeWeightInDp(1);
 cropImageView.setHandleSizeInDp(getResources().getDimension(R.dimen.handle_size));
 ```
@@ -162,7 +162,7 @@ cropImageView.setHandleSizeInDp(getResources().getDimension(R.dimen.handle_size)
 ###Handle Touch Padding
 
 If you want some additinal touch area for the image cropping frame handle,<br>
-`setTouchPaddingInDp(int dp); ` may help you.
+`setTouchPaddingInDp(int dp) ` may help you.
 
 ```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
