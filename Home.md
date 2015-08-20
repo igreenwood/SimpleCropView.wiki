@@ -122,9 +122,9 @@ cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
 RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_FREE
 ```
 
->`RATIO_FREE`: * non-fixed aspect ratio mode*<br>
-`RATIO_X_Y`: *fixed aspect ratio mode*<br>
-`RATIO_FIT_IMAGE`: *fixed aspect ratio mode: The same aspect ratio as the original photo.*
+>`RATIO_FREE`:  *non-fixed aspect ratio mode*<br>
+`RATIO_X_Y`:  *fixed aspect ratio mode*<br>
+`RATIO_FIT_IMAGE`:  *fixed aspect ratio mode: The same aspect ratio as the original photo.*
 
 >If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
 
