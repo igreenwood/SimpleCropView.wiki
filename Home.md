@@ -11,8 +11,8 @@ Supported on API Level 9 and above.
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_basic_usage.gif)
 
 ##Table of Contents
-* [Download](#Download) 
-* [Basic Usage](#Basic Usage) 
+* [Download](#download) 
+* [Basic Usage](#basicusage) 
 * [Customization](#Customization) 
   * [CropMode](#CropMode)
   * [MinimumFrameSize](#MinimumFrameSize)
