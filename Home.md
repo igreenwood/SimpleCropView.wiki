@@ -79,7 +79,7 @@ public class MainActivity extends Activity {
         final ImageView croppedImageView = (ImageView)findViewById(R.id.croppedImageView);
 
         // Set image for cropping
-        cropImageView.setImageResource(R.mipmap.sample5);
+        cropImageView.setImageBitmap(BitmapFactory.decodeResource(getResources(), R.mipmap.sample5));
         
         Button cropButton = (Button)findViewById(R.id.crop_button);
         cropButton.setOnClickListener(new View.OnClickListener() {
