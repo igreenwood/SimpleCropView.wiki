@@ -223,93 +223,23 @@ XML sample here.
         />
 ```
 
-<table>
-	<tr>
-		<td><center><b>XML Attribute</b></center></td>
-		<td><center><b>Related Method</b></center></td>
-		<td><center><b>Description</b></center></td>
-	</tr>
-	<tr>
-		<td>custom:imgSrc</td>
-		<td>setImageResource(int resId)<br>setImageBitmap(Bitmap bitmap)</td>
-		<td>Set source image.</td>
-	</tr>
-	<tr>
-		<td>custom:cropMode</td>
-		<td>setCropMode(CropImageView.CropMode mode)</td>
-		<td>Set crop mode.<i><br><br>
-・whether to fix the aspect ratio of the image cropping frame
-<br>・the aspect ratio of the image cropping frame for fixed-aspect-ratio</i></td>
-	</tr>
-		<tr>
-		<td>custom:minFrameSize</td>
-		<td>setMinFrameSizeInDp(int minDp)</td>
-		<td>Set the image cropping frame minimum size in density-independent pixels.</td>
-	</tr>
-	<tr>
-		<td>custom:backgroundColor</td>
-		<td>setBackgroundColor(int bgColor)</td>
-		<td>Set view background color.</td>
-	</tr>
-	<tr>
-		<td>custom:overlayColor</td>
-		<td>setOverlayColor(int overlayColor)</td>
-		<td>Set image overlay color.</td>
-	</tr>
-	<tr>
-		<td>custom:frameColor</td>
-		<td>setFrameColor(int frameColor)</td>
-		<td>Set the image cropping frame color.</td>
-	</tr>
-	<tr>
-		<td>custom:handleColor</td>
-		<td>setHandleColor(int frameColor)</td>
-		<td>Set the handle color.</td>
-	</tr>
-	<tr>
-		<td>custom:guideColor</td>
-		<td>setGuideColor(int frameColor)</td>
-		<td>Set the guide color.</td>
-	</tr>
-	<tr>
-		<td>custom:handleSize</td>
-		<td>setHandleSizeInDp(int handleDp)</td>
-		<td>Set handle radius in density-independent pixels.</td>
-	</tr>
-	<tr>
-		<td>custom:touchPadding</td>
-		<td>setTouchPaddingInDp(int paddingDp)</td>
-		<td>Set the image cropping frame handle touch padding(touch area) in density-independent pixels.<br><br><i>handle touch area : a circle of radius R.<br>(R = handle size + touch padding)</i></td>
-	</tr>
-
-	<tr>
-		<td>custom:frameStrokeWeight</td>
-		<td>setFrameStrokeWeightInDp(int weightDp)</td>
-		<td>Set frame stroke weight in density-independent pixels.</td>
-	</tr>
-	<tr>
-		<td>custom:guideStrokeWeight</td>
-		<td>setGuideStrokeWeightInDp(int weightDp)</td>
-		<td>Set guideline stroke weight in density-independent pixels.</td>
-	</tr>
-		<tr>
-		<td>custom:guideShowMode</td>
-		<td>setGuideShowMode(CropImageView.ShowMode mode)</td>
-		<td>Set guideline show mode.<br> <i>(show_always/not_show/show_on_touch)</i></td>
-	</tr>
-	<tr>
-		<td>custom:handleShowMode</td>
-		<td>setHandleShowMode(CropImageView.ShowMode mode)</td>
-		<td>Set handle show mode.<br><i>(show_always/not_show/show_on_touch)</i></td>
-	</tr>
-	<tr>
-		<td>custom:cropEnabled</td>
-		<td>setCropEnabled(boolean enabled)</td>
-		<td>Set whether to show the image cropping frame.</td>
-	</tr>
-	
-</table>
-
+| XML Attribute<br>(custom:) | Related Method | Description |
+|:---|:---|:---|
+| imgSrc | setImageResource(int resId) | Set source image. |
+| cropMode | setCropMode(CropImageView.CropMode mode) | Set crop mode. |
+| minFrameSize | setMinFrameSizeInDp(int minDp) | Set the image cropping frame minimum size in density-independent pixels. |
+| backgroundColor | setBackgroundColor(int bgColor) | Set view background color. |
+| overlayColor | setOverlayColor(int overlayColor) | Set image overlay color. |
+| frameColor | setFrameColor(int frameColor) | Set the image cropping frame color. |
+| handleColor | setHandleColor(int frameColor) | Set the handle color. |
+| guideColor | setGuideColor(int frameColor) | Set the guide color. |
+| handleSize | setHandleSizeInDp(int handleDp) | Set handle radius in density-independent pixels. |
+| touchPadding | setTouchPaddingInDp(int paddingDp) | Set the image cropping frame handle touch padding(touch area) in density-independent pixels. |
+| frameStrokeWeight | setFrameStrokeWeightInDp(int weightDp) | Set frame stroke weight in density-independent pixels. |
+| guideStrokeWeight | setGuideStrokeWeightInDp(int weightDp) | Set guideline stroke weight in density-independent pixels. |
+| guideShowMode | setGuideShowMode(CropImageView.ShowMode mode) | Set guideline show mode. |
+| handleShowMode | setHandleShowMode(CropImageView.ShowMode mode) | Set handle show mode. |
+| cropEnabled | setCropEnabled(boolean enabled) | Set whether to show the image cropping frame. |
 
 ## License
 ```
