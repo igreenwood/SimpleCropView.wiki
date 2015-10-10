@@ -15,17 +15,17 @@ Supported on API Level 9 and above.
 ##Table of Contents
 * [Download](#download) 
 * [Image Cropping](#image-cropping) 
-* [Image Rotation](#image-rotation(1.0.8-))
+* [Image Rotation](#image-rotation)
 * [Customization](#customization) 
   * [CropMode](#cropmode)
-  * [Circle Crop](#circle-crop(1.0.8~))
+  * [Circle Crop](#circle-crop)
   * [MinimumFrameSize](#minimumframesize)
-  * [InitialFrameScale](#initialframescale(1.0.8~))
+  * [InitialFrameScale](#initialframescale)
   * [Color](#color)
   * [Stroke Weight and Handle Size](#stroke-weight-and-handle-size)
   * [Handle Touch Padding](#handle-touch-padding)
   * [Handle and Guide ShowMode](#handle-and-guide-showmode)
-* [Picasso Compatibility](#picasso-compatibility(1.0.9~))
+* [Picasso Compatibility](#picasso-compatibility)
 * [XML Attributes](#xml-attributes) 
 * [Developed By](#developed-by) 
 * [License](#license) 
@@ -116,7 +116,7 @@ public class MainActivity extends Activity {
 
 For a working implementation of this project see the `simplecropview-sample` folder.
 
-##Image Rotation(1.0.8~)
+##Image Rotation
 
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/1.0.8/demo_rotate_image.gif)
 
@@ -162,7 +162,7 @@ RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_crop_mode.gif)
 
 
-###Circle Crop(1.0.8~)
+###Circle Crop
 
 ```java
 CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
@@ -185,7 +185,7 @@ cropImageView.setMinFrameSizeInDp(100);
 
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_minimum_frame_size.gif)
 
-###InitialFrameScale(1.0.8~)
+###InitialFrameScale
 The initial frame size of the image cropping frame. (scale: 0.01 ~ 1.0. The default value is 0.75.)
 
 ```java
@@ -257,7 +257,7 @@ SHOW_ALWAYS, NOT_SHOW, SHOW_ON_TOUCH
 | SHOW_ALWAYS | SHOW_ON_TOUCH | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_guide_show_on_touch.gif" width="100%"> |
 | SHOW_ON_TOUCH | NOT_SHOW | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_handle_show_on_touch.gif" width="100%"> |
 
-##Picasso Compatibility(1.0.9~)
+##Picasso Compatibility
 `com.isseiaoki.simplecropview.CropImageView` is a kind of `ImageView`.
 You can use it with Picasso as follows.
 
