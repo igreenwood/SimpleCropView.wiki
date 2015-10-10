@@ -1,7 +1,8 @@
-
 ![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/device-art/cover-art.png)
 
 #SimpleCropView
+[![Android Arsenal](https://img.shields.io/badge/Android%20Arsenal-SimpleCropView-green.svg?style=flat)](https://android-arsenal.com/details/1/2366)
+[![Android Gems](http://www.android-gems.com/badge/IsseiAoki/SimpleCropView.svg?branch=master)](http://www.android-gems.com/lib/IsseiAoki/SimpleCropView)
 
 The SimpleCropView is an image cropping library for Android.<br>
 It simplify your code for cropping image and provides easily customizable UI.<br><br>
@@ -10,54 +11,21 @@ Supported on API Level 9 and above.
 
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_basic_usage.gif)
 
-##Version 1.0.8 has been released!!
-SimpleCropView now supports the followings.
-
-* Image Rotation
-* Circle Crop
-* Initial Frame Size
-
-###Image Rotation
-Added `rotateImage(CropImageView.RotateDegrees degrees)` method.
-
-![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/1.0.8/demo_rotate_image.gif)
-
-Code for rotating the image 90 degrees clockwise is followings.
-
-```
-cropImageView.rotateImage(CropImageView.RotateDegrees.ROTATE_90D);
-```
-
-You can also use `ROTATE_180D` and `ROTATE_270D`.
-
-###Circle Crop
-Added `CIRCLE` to `CropMode`.
-
-![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/1.0.8/demo_circle_crop.gif)
-
-You can also use `custom:cropMode="circle"` in your layout XML.
-
-###Initial Frame Size
-Added `setInitialFrameScale(float scale)`. (scale: 0.01 ~ 1.0. The default value is 0.75.)
-
-| scale | Appearance |
-|:-------------:|:-----:|
-| 0.5 | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/1.0.8/initial_frame_scale_0.5.jpg" width="100%"> |
-| 0.75 (default) | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/1.0.8/initial_frame_scale_0.75.jpg" width="100%"> |
-| 1.0 | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/1.0.8/initial_frame_scale_1.0.jpg" width="100%"> |
-
-You can also use `custom:initialFrameScale="1.0"` in your layout XML.
 
 ##Table of Contents
 * [Download](#download) 
-* [Basic Usage](#basic-usage) 
+* [Image Cropping](#image-cropping) 
+* [Image Rotation](#image-rotation(1.0.8-))
 * [Customization](#customization) 
   * [CropMode](#cropmode)
+  * [Circle Crop](#circle-crop(1.0.8~))
   * [MinimumFrameSize](#minimumframesize)
+  * [InitialFrameScale](#initialframescale(1.0.8~))
   * [Color](#color)
   * [Stroke Weight and Handle Size](#stroke-weight-and-handle-size)
   * [Handle Touch Padding](#handle-touch-padding)
   * [Handle and Guide ShowMode](#handle-and-guide-showmode)
+* [Picasso Compatibility](#picasso-compatibility(1.0.9~))
 * [XML Attributes](#xml-attributes) 
 * [Developed By](#developed-by) 
 * [License](#license) 
@@ -70,11 +38,11 @@ repositories {
     jcenter()
 }
 dependencies {
-    compile 'com.isseiaoki:simplecropview:1.0.7'
+    compile 'com.isseiaoki:simplecropview:1.0.9'
 }
 ```
 
-##Basic Usage
+##Image Cropping
 
 Add the `com.isseiaoki.simplecropview.CropImageView` to your layout XML file.
 
@@ -148,6 +116,18 @@ public class MainActivity extends Activity {
 
 For a working implementation of this project see the `simplecropview-sample` folder.
 
+##Image Rotation(1.0.8~)
+
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/1.0.8/demo_rotate_image.gif)
+
+Code for rotating the image 90 degrees clockwise is followings.
+
+```java
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+cropImageView.rotateImage(CropImageView.RotateDegrees.ROTATE_90D);
+```
+
+You can also use `ROTATE_180D` and `ROTATE_270D`.
 
 ##Customization
 
@@ -169,17 +149,31 @@ cropImageView.setCropMode(CropImageView.CropMode.RATIO_16_9);
 
 >**CropMode Values:**
 >```
-RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_FREE
+RATIO_4_3, RATIO_3_4, RATIO_1_1, RATIO_16_9, RATIO_9_16, RATIO_FIT_IMAGE, RATIO_FREE, CIRCLE(1.0.8~)
 ```
 
 >`RATIO_FREE`:  *Non-Fixed aspect ratio mode*<br>
 `RATIO_X_Y`:  *Fixed aspect ratio mode*<br>
 `RATIO_FIT_IMAGE`:  *Fixed aspect ratio mode. The same aspect ratio as the original photo.*
+`CIRCLE`: *Fixed aspect ratio mode. RATIO_1_1 + circle overlay. See [Circle Crop](#circle-crop) section for more details.*
 
 >If you need other aspect ratio, use `setCustomRatio(int ratioX, int ratioY);`
 
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_crop_mode.gif)
 
+
+###Circle Crop(1.0.8~)
+
+```java
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+cropImageView.setCropMode(CropImageView.CropMode.CIRCLE);
+```
+
+![](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/1.0.8/demo_circle_crop.gif)
+
+You can also use `custom:cropMode="circle"` in your layout XML.
+
+>If you need to show circle overlay but save as a square, your can use `getRectBitmap()`.(1.0.9~)
 
 ###MinimumFrameSize
 The minimum size of the image cropping frame in dp.
@@ -190,6 +184,22 @@ cropImageView.setMinFrameSizeInDp(100);
 ```
 
 ![demo](https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_minimum_frame_size.gif)
+
+###InitialFrameScale(1.0.8~)
+The initial frame size of the image cropping frame. (scale: 0.01 ~ 1.0. The default value is 0.75.)
+
+```java
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+cropImageView.setInitialFrameScale(1.0f);
+```
+
+| scale | Appearance |
+|:-------------:|:-----:|
+| 0.5 | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/1.0.8/initial_frame_scale_0.5.jpg" width="100%"> |
+| 0.75 (default) | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/1.0.8/initial_frame_scale_0.75.jpg" width="100%"> |
+| 1.0 | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/1.0.8/initial_frame_scale_1.0.jpg" width="100%"> |
+
+You can also use `custom:initialFrameScale="1.0"` in your layout XML.
 
 ###Color
 
@@ -247,6 +257,16 @@ SHOW_ALWAYS, NOT_SHOW, SHOW_ON_TOUCH
 | SHOW_ALWAYS | SHOW_ON_TOUCH | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_guide_show_on_touch.gif" width="100%"> |
 | SHOW_ON_TOUCH | NOT_SHOW | <img src="https://raw.github.com/wiki/IsseiAoki/SimpleCropView/images/gif/demo_handle_show_on_touch.gif" width="100%"> |
 
+##Picasso Compatibility(1.0.9~)
+`com.isseiaoki.simplecropview.CropImageView` is a kind of `ImageView`.
+You can use it with Picasso as follows.
+
+```java
+CropImageView cropImageView = (CropImageView)findViewById(R.id.cropImageView);
+Picasso.with(context).load(imageUrl).into(cropImageView);
+```
+
+>Some option does not work correctly because CropImageView does not support ImageView.ScaleType.
 
 ##XML Attributes
 XML sample here.
